@@ -120,7 +120,8 @@ const sidebars: SidebarsConfig = {
             items: [
                 'geyser/getting-started-with-the-api',
                 'geyser/events',
-                'geyser/forms'
+                'geyser/forms',
+                'geyser/networking-api'
             ],
         },
         'geyser/extensions'
