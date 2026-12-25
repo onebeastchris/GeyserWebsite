@@ -55,7 +55,7 @@ This example logs the animations of other players and entities, such as swinging
 Do note:
 - The event fires multiple times while a player connects. Check the `state()`, as your handlers would otherwise be registered more than once. `LOGGED_IN` is the right one unless you need packets from before that
 - Handlers run on the thread that the packet passes through, so they must not block
-- If a handler for packets from the Bedrock client throws an exception, the player is disconnected
+- If a packet handler throws an exception, the player can be disconnected
 
 The value that a handler returns decides what happens to the message:
 
@@ -239,7 +239,7 @@ connection.network().send(this.toastChannel, Message.Packet.of(packet), MessageD
 Bedrock packets are usually sent `CLIENTBOUND`, and Java packets `SERVERBOUND`. In the other direction, Geyser handles the packet as if it had received it from the client or the server.
 
 :::info
-Packets that you send also go through all handlers, including your own. The only exceptions are Java packets that are sent `CLIENTBOUND`. If you send a packet from a handler for the same packet, ensure that this does not repeat endlessly.
+Packets that you send also go through the handlers for them, including your own. The exceptions are Java packets and raw Bedrock packets that are sent `CLIENTBOUND`. If you send a packet from a handler for the same packet, ensure that this does not repeat endlessly.
 :::
 
 ### Raw packets {/* #raw-packets */}
